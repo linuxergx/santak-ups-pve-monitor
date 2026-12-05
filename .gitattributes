@@ -1,0 +1,13 @@
+# 统一文本文件换行符为LF，避免Windows下CRLF导致Linux脚本执行报错
+* text=auto eol=lf
+*.sh text eol=lf
+*.conf text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# 图片标记为二进制，禁止Git做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary

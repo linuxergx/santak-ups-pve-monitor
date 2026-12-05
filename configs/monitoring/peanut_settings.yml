@@ -1,0 +1,28 @@
+# PeaNUT配置文件（挂载至容器 /config/settings.yml）
+# 宿主机路径：/opt/peanut/config/settings.yml
+NUT_SERVERS:
+  - NAME: ups
+    HOST: <PVE_IP>          # 例如：192.168.1.5
+    PORT: 3493
+    USERNAME: ''
+    PASSWORD: ''
+    DISABLED: false
+
+# 推送至InfluxDB 2实现历史时序存储与大屏展示
+INFLUX_HOST: http://<MONITOR_IP>:8086   # 例如：http://192.168.1.200:8086
+INFLUX_TOKEN: <YOUR_INFLUXDB_TOKEN>
+INFLUX_ORG: home
+INFLUX_BUCKET: ups_data
+INFLUX_INTERVAL: 10                     # 每10秒采集并写入一次
+
+DATE_FORMAT: YYYY/MM/DD
+TIME_FORMAT: 24-hour
+DASHBOARD_SECTIONS:
+  - key: KPIS
+    enabled: true
+  - key: CHARTS
+    enabled: true
+  - key: VARIABLES
+    enabled: true
+DISABLE_VERSION_CHECK: false
+TEMPERATURE_UNIT: celsius

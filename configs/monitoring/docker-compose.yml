@@ -1,0 +1,36 @@
+# 可选：适用于已安装docker compose插件的环境。
+# 基准LXC环境（Docker 29.x）未安装compose插件，实际使用scripts/deploy_monitoring_lxc.sh（docker run方式）。
+# 国内网络可将image替换为加速地址，例如：
+#   docker.m.daocloud.io/library/influxdb:2
+#   docker.1ms.run/brandawg93/peanut:latest
+services:
+  influxdb:
+    image: influxdb:2
+    container_name: influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    volumes:
+      - /opt/influxdb/config:/etc/influxdb2
+      - /opt/influxdb/data:/var/lib/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=<YOUR_STRONG_PASSWORD>
+      - DOCKER_INFLUXDB_INIT_ORG=home
+      - DOCKER_INFLUXDB_INIT_BUCKET=ups_data
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=<YOUR_INFLUXDB_TOKEN>
+
+  peanut:
+    image: brandawg93/peanut:latest
+    container_name: peanut
+    restart: unless-stopped
+    depends_on:
+      - influxdb
+    ports:
+      - "8080:8080"
+    environment:
+      - WEB_PORT=8080
+      - AUTH_DISABLED=true
+    volumes:
+      - /opt/peanut/config:/config

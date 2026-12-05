@@ -1,0 +1,4 @@
+# 权限要求：chown root:nut /etc/nut/upsd.users && chmod 640 /etc/nut/upsd.users
+[monuser]
+    password = <YOUR_STRONG_PASSWORD>
+    upsmon master
